@@ -1,69 +1,104 @@
 /**
  * SchemaOrg — Server Component
  * Injects JSON-LD structured data for Google rich results.
- * Rendered once in the root layout, always present on every page.
+ * Rendered once in the root layout, present on every page.
  */
 
 const BASE_URL = 'https://globalacademy.edu.np';
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": ["EducationalOrganization", "School"],
+  "@type": ["EducationalOrganization", "School", "LocalBusiness"],
   "@id": `${BASE_URL}/#organization`,
   "name": "Global Academy Secondary School",
-  "alternateName": "Global Academy Mahendranagar",
+  "alternateName": ["Global Academy Mahendranagar", "Global Academy"],
   "url": BASE_URL,
   "logo": {
+    "@type": "ImageObject",
+    "@id": `${BASE_URL}/#logo`,
+    "url": `${BASE_URL}/assets/logo.png`,
+    "contentUrl": `${BASE_URL}/assets/logo.png`,
+    "width": 512,
+    "height": 512,
+    "caption": "Global Academy Secondary School Logo",
+  },
+  "image": {
     "@type": "ImageObject",
     "url": `${BASE_URL}/assets/logo.png`,
     "width": 512,
     "height": 512,
   },
-  "image": `${BASE_URL}/assets/logo.png`,
-  "description": "Global Academy Secondary School is a leading co-educational English medium school in Mahendranagar, Kanchanpur, Nepal. Established in 2005, offering Pre-Primary (Montessori) to Grade 10 (SEE) education with a focus on academic excellence and holistic student development.",
+  "description": "Global Academy Secondary School is a leading co-educational English medium school in Mahendranagar, Kanchanpur, Nepal. Established in 2005, offering Pre-Primary (Montessori) to Grade 10 (SEE) with award-winning faculty and holistic student development.",
   "foundingDate": "2005",
+  "slogan": "Empowering Minds, Shaping Future Leaders",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "X56H+7H",
-    "addressLocality": "Bhimdatta",
+    "streetAddress": "Bhimdatta Municipality",
+    "addressLocality": "Mahendranagar",
     "addressRegion": "Sudurpashchim Pradesh",
     "postalCode": "10900",
     "addressCountry": "NP",
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 28.96071451691866,
-    "longitude": 80.1789945,
+    "latitude": "28.96071451691866",
+    "longitude": "80.1789945",
   },
+  "hasMap": "https://maps.google.com/maps?q=28.96071451691866,80.1789945",
   "telephone": "+977-99-524838",
   "email": "info@globalacademy.edu.np",
-  "openingHours": "Su-Fr 07:00-17:00",
-  "hasMap": "https://maps.google.com/maps?q=28.96071451691866,80.1789945",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "07:00",
+      "closes": "17:00",
+    }
+  ],
+  "priceRange": "$$",
+  "currenciesAccepted": "NPR",
   "sameAs": [
     "https://www.facebook.com/globalacademy.edu.np",
     "https://www.instagram.com/globalacademy.edu.np/",
     "https://www.youtube.com/@globalacademymnr",
   ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+977-99-524838",
+    "contactType": "admissions",
+    "email": "info@globalacademy.edu.np",
+    "availableLanguage": ["English", "Nepali"],
+    "areaServed": "NP",
+  },
   "numberOfEmployees": {
     "@type": "QuantitativeValue",
-    "value": 30,
+    "minValue": 25,
+    "maxValue": 40,
   },
-  "knowsAbout": [
-    "Secondary Education",
-    "Montessori Education",
-    "SEE Preparation",
-    "Holistic Student Development",
-    "English Medium Education Nepal",
-  ],
   "award": [
     "Innovation in Education Award — Exito International Awards Dubai 2024",
     "Most Innovative Principal of the Year — Dubai 2024",
   ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Academic Programs",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Pre-Primary / Montessori" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Primary Level (Grades 1–5)" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Lower Secondary (Grades 6–8)" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Secondary Level / SEE (Grades 9–10)" } },
+    ],
+  },
   "alumni": [
     {
       "@type": "Person",
       "name": "Yogesh Bokati",
       "description": "Sudurpaschim Province SEE Topper, currently pursuing MBBS",
+    },
+    {
+      "@type": "Person",
+      "name": "Priya Ojha",
+      "description": "Nursing Supervisor in the United States",
     },
   ],
 };
@@ -78,15 +113,20 @@ const websiteSchema = {
   "publisher": {
     "@id": `${BASE_URL}/#organization`,
   },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": `${BASE_URL}/gallery?q={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
   "inLanguage": "en-NP",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": BASE_URL,
+    },
+  ],
 };
 
 export default function SchemaOrg() {
@@ -99,6 +139,10 @@ export default function SchemaOrg() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
     </>
   );
