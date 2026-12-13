@@ -118,7 +118,7 @@ function Layout({ children }) {
         </div>
       </div>
 
-      <header className={`top-header glass ${isScrolled ? 'scrolled' : ''} ${isMobileMenuOpen ? 'mobile-open' : ''}`} role="banner">
+      <header className={`top-header ${isScrolled ? 'scrolled' : ''} ${isMobileMenuOpen ? 'mobile-open' : ''}`} role="banner">
         <div className="container header-inner">
           <Link href="/" className="branding" onClick={() => setIsMobileMenuOpen(false)} aria-label="Global Academy Secondary School — Home">
             <img src="/assets/logo.png" alt="Global Academy Secondary School Logo" className="header-logo-img" width={48} height={48} />
