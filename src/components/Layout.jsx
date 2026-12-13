@@ -84,12 +84,19 @@ const NavItem = ({ item, onClick, isMobile }) => {
 function Layout({ children }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
 
   useEffect(() => {
     setIsMobile(window.innerWidth <= 1024)
     const handleResize = () => setIsMobile(window.innerWidth <= 1024);
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (
@@ -100,9 +107,9 @@ function Layout({ children }) {
       <div className="top-strip">
         <div className="container top-strip-inner" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '2rem' }}>
           <div className="top-strip-social" style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginRight: 'auto' }}>
-            <a href="https://www.facebook.com/globalacademy.edu.np" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', display: 'flex' }}><Facebook size={16} className="ga-social-hover" /></a>
-            <a href="https://www.instagram.com/globalacademy.edu.np/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', display: 'flex' }}><Instagram size={16} className="ga-social-hover" /></a>
-            <a href="https://www.youtube.com/@globalacademymnr" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', display: 'flex' }}><Youtube size={16} className="ga-social-hover" /></a>
+            <a href="https://www.facebook.com/globalacademy.edu.np" target="_blank" rel="noopener noreferrer" aria-label="Global Academy on Facebook" style={{ color: 'inherit', display: 'flex' }}><Facebook size={16} className="ga-social-hover" /></a>
+            <a href="https://www.instagram.com/globalacademy.edu.np/" target="_blank" rel="noopener noreferrer" aria-label="Global Academy on Instagram" style={{ color: 'inherit', display: 'flex' }}><Instagram size={16} className="ga-social-hover" /></a>
+            <a href="https://www.youtube.com/@globalacademymnr" target="_blank" rel="noopener noreferrer" aria-label="Global Academy on YouTube" style={{ color: 'inherit', display: 'flex' }}><Youtube size={16} className="ga-social-hover" /></a>
           </div>
           <div className="top-strip-contact" style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
             <a href="tel:+97799524838" className="ga-nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'inherit', textDecoration: 'none' }}><Phone size={14} /> <span>099-524838/524839</span></a>
@@ -111,7 +118,7 @@ function Layout({ children }) {
         </div>
       </div>
 
-      <header className={`top-header glass ${isMobileMenuOpen ? 'mobile-open' : ''}`} role="banner">
+      <header className={`top-header glass ${isScrolled ? 'scrolled' : ''} ${isMobileMenuOpen ? 'mobile-open' : ''}`} role="banner">
         <div className="container header-inner">
           <Link href="/" className="branding" onClick={() => setIsMobileMenuOpen(false)} aria-label="Global Academy Secondary School — Home">
             <img src="/assets/logo.png" alt="Global Academy Secondary School Logo" className="header-logo-img" width={48} height={48} />
@@ -133,7 +140,7 @@ function Layout({ children }) {
 
           <nav id="main-nav" className={`main-nav ${isMobileMenuOpen ? 'open' : ''}`} role="navigation" aria-label="Main navigation">
             <div className="mobile-nav-header">
-              <button className="close-menu" onClick={() => setIsMobileMenuOpen(false)}>
+              <button className="close-menu" onClick={() => setIsMobileMenuOpen(false)} aria-label="Close navigation menu">
                 <X size={28} />
               </button>
             </div>
@@ -222,7 +229,7 @@ function Layout({ children }) {
                   <a href="https://student.globalacademy.edu.np" target="_blank" rel="noopener noreferrer">Student Portal</a>
                 </li>
                 <li>
-                  <a href="#">Academic Calendar</a>
+                  <Link href="/academic-program">Academic Program</Link>
                 </li>
                 <li>
                   <a href="https://jcodebook.com" target="_blank" rel="noopener noreferrer">Learn Programming Free</a>

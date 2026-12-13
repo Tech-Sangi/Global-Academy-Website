@@ -32,6 +32,53 @@ export const metadata = {
   },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which grades are open for admission at Global Academy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Global Academy Secondary School offers admissions from Pre-Primary (Montessori / Nursery, LKG, UKG) through Grade 10 (SEE) in English medium."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the school hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The school operates Sunday through Friday from 7:00 AM to 5:00 PM (with regular class timings depending on grade level). Please contact the school office at 099-524838 for grade-specific schedules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is school transportation available in Mahendranagar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Global Academy provides safe and reliable school bus transportation across major routes in Mahendranagar and Bhimdatta Municipality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What documents are required at the time of enrollment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Parents should bring a photocopy of the previous year’s mark sheet, Transfer Certificate (TC) from the previous school, two recent passport-sized photographs, and a photocopy of the student’s Birth Certificate."
+      }
+    }
+  ]
+};
+
 export default function Page() {
-  return <AdmissionPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <AdmissionPage />
+    </>
+  );
 }

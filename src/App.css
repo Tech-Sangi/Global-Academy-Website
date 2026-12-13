@@ -163,8 +163,15 @@ h6 {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(10px);
-  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.94);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.top-header.scrolled {
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.98);
 }
 
 .header-inner {
@@ -269,16 +276,17 @@ h6 {
 }
 
 .nav-link {
+  position: relative;
   color: var(--text-soft);
   text-decoration: none;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-weight: 500;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   display: flex;
   align-items: center;
   gap: 0.4rem;
   padding: 0.75rem 0;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease;
   white-space: nowrap;
   letter-spacing: -0.01em;
 }
@@ -286,6 +294,17 @@ h6 {
 .nav-link:hover,
 .nav-link.active {
   color: var(--brand);
+}
+
+.main-nav > .nav-items-container > .nav-item-wrapper > .nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.35rem;
+  height: 2px;
+  background: var(--brand);
+  border-radius: 2px;
 }
 
 .chevron {
@@ -3033,5 +3052,211 @@ h6 {
 @keyframes preloaderSpin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Verified Campus Stats Strip */
+.ga-stats-strip {
+  background: #ffffff;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 2.25rem 0;
+}
+
+.ga-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.ga-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  border-right: 1px solid var(--line);
+}
+
+.ga-stat-item:last-child {
+  border-right: none;
+}
+
+.ga-stat-value {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-weight: 700;
+  color: var(--brand);
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+
+.ga-stat-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+/* Academic Programs Preview Grid */
+.ga-programs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.ga-program-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ga-program-card:hover {
+  border-color: rgba(150, 17, 98, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.ga-program-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: #fdf2f8;
+  color: var(--brand);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.ga-program-card h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.ga-program-card p {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Real Campus & Legacy Cards */
+.ga-campus-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ga-campus-card:hover {
+  border-color: rgba(150, 17, 98, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+
+.ga-campus-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.ga-campus-caption {
+  padding: 1.75rem;
+}
+
+.ga-campus-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.6rem;
+}
+
+.ga-campus-caption h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.ga-campus-caption p {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Admission FAQ Accordion */
+.ga-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ga-faq-item {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+}
+
+.ga-faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #0f172a;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ga-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.ga-faq-item p {
+  margin-top: 0.85rem;
+  color: var(--text-soft);
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1024px) {
+  .ga-stats-grid,
+  .ga-programs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ga-stat-item:nth-child(2n) {
+    border-right: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ga-stats-grid,
+  .ga-programs-grid {
+    grid-template-columns: 1fr;
+  }
+  .ga-stat-item {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 0;
+  }
+  .ga-stat-item:last-child {
+    border-bottom: none;
+  }
+  .ga-campus-img-wrap {
+    height: 240px;
   }
 }

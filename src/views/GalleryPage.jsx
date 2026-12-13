@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import SEO from '../components/SEO'
 import { X, ZoomIn } from 'lucide-react'
 
@@ -16,6 +16,15 @@ const seeBatches = [
 function GalleryPage() {
     const [selectedImage, setSelectedImage] = useState(null);
 
+    useEffect(() => {
+        if (!selectedImage) return;
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') setSelectedImage(null);
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [selectedImage]);
+
     return (
         <div className="page-transition">
             <SEO
@@ -27,6 +36,9 @@ function GalleryPage() {
             {selectedImage && (
                 <div
                     className="ga-modal-overlay"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={selectedImage.title}
                     onClick={() => setSelectedImage(null)}
                     style={{
                         position: 'fixed',
@@ -45,6 +57,8 @@ function GalleryPage() {
                     }}
                 >
                     <button
+                        type="button"
+                        aria-label="Close image preview"
                         onClick={() => setSelectedImage(null)}
                         style={{
                             position: 'absolute',
@@ -61,10 +75,7 @@ function GalleryPage() {
                             justifyContent: 'center',
                             boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
                             zIndex: 1001,
-                            transition: 'transform 0.2s'
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
-                        onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
                     >
                         <X size={24} color="#1e293b" />
                     </button>
@@ -171,7 +182,7 @@ function GalleryPage() {
                                             }}
                                             onError={(e) => {
                                                 e.target.onerror = null;
-                                                e.target.src = "/assets/placeholder-landscape.png"
+                                                e.target.src = "/assets/hero-school-actual.jpg"
                                             }}
                                         />
                                         <div

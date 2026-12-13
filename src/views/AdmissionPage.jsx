@@ -1,7 +1,26 @@
 import React from 'react'
 import Link from 'next/link'
-import { FileText, ClipboardCheck, GraduationCap, CheckCircle, ArrowRight } from 'lucide-react'
+import { FileText, ClipboardCheck, GraduationCap, CheckCircle, ArrowRight, ChevronDown } from 'lucide-react'
 import SEO from '../components/SEO'
+
+const admissionFaqs = [
+    {
+        q: 'Which grades are open for admission at Global Academy?',
+        a: 'Global Academy Secondary School offers admissions from Pre-Primary (Montessori / Nursery, LKG, UKG) through Grade 10 (SEE) in English medium.'
+    },
+    {
+        q: 'What are the school hours?',
+        a: 'The school operates Sunday through Friday from 7:00 AM to 5:00 PM (with regular class timings depending on grade level). Please contact the school office at 099-524838 for grade-specific schedules.'
+    },
+    {
+        q: 'Is school transportation available in Mahendranagar?',
+        a: 'Yes, Global Academy provides safe and reliable school bus transportation across major routes in Mahendranagar and Bhimdatta Municipality.'
+    },
+    {
+        q: 'What documents are required at the time of enrollment?',
+        a: 'Parents should bring a photocopy of the previous year’s mark sheet, Transfer Certificate (TC) from the previous school, two recent passport-sized photographs, and a photocopy of the student’s Birth Certificate.'
+    }
+]
 
 function AdmissionPage() {
     const steps = [
@@ -125,6 +144,25 @@ function AdmissionPage() {
                             </Link>
                         </div>
 
+                    </div>
+
+                    {/* Admission FAQs */}
+                    <div style={{ marginTop: '5rem' }}>
+                        <div className="section-header center ga-mb-12">
+                            <h2 className="ga-section-title">Frequently Asked Questions</h2>
+                            <div className="ga-brand-divider"></div>
+                        </div>
+                        <div className="ga-faq-list">
+                            {admissionFaqs.map((faq, idx) => (
+                                <details key={idx} className="ga-faq-item">
+                                    <summary>
+                                        <span>{faq.q}</span>
+                                        <ChevronDown size={18} color="var(--brand)" aria-hidden="true" />
+                                    </summary>
+                                    <p>{faq.a}</p>
+                                </details>
+                            ))}
+                        </div>
                     </div>
 
                 </div>
