@@ -150,7 +150,7 @@ function GalleryPage() {
                             <div className="ga-brand-divider"></div>
                         </div>
 
-                        <div className="ga-grid-auto" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', gap: '2.5rem' }}>
+                        <div className="ga-grid-auto" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: '1.75rem' }}>
                             {seeBatches.map(batch => (
                                 <div
                                     key={batch.id}

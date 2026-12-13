@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ChevronDown, Phone, Mail, MapPin, Facebook, Instagram, Youtube, GraduationCap, ArrowRight, Clock, Menu, X } from 'lucide-react'
+import { ChevronDown, Phone, Mail, MapPin, Facebook, Instagram, Youtube, GraduationCap, Clock, Menu, X, Home, BookOpen, Images } from 'lucide-react'
 
 const mainNav = [
   { label: 'Home', to: '/' },
@@ -85,6 +85,7 @@ function Layout({ children }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
     setIsMobile(window.innerWidth <= 1024)
@@ -98,6 +99,29 @@ function Layout({ children }) {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
+
+  const bottomNavItems = [
+    { label: 'Home', to: '/', icon: Home },
+    { label: 'Programs', to: '/academic-program', icon: BookOpen },
+    { label: 'Admission', to: '/admission', icon: GraduationCap, highlight: true },
+    { label: 'Gallery', to: '/gallery', icon: Images },
+    { label: 'Contact', to: '/contact-us', icon: Phone },
+  ];
 
   return (
     <div className="site">
@@ -128,15 +152,28 @@ function Layout({ children }) {
             </div>
           </Link>
 
-          <button
-            className="mobile-toggle"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={isMobileMenuOpen}
-            aria-controls="main-nav"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="mobile-header-actions">
+            <a href="tel:+97799524838" className="mobile-call-btn" aria-label="Call Global Academy">
+              <Phone size={18} />
+            </a>
+            <button
+              className="mobile-toggle"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="main-nav"
+            >
+              {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+
+          {isMobileMenuOpen && (
+            <div
+              className="mobile-nav-backdrop"
+              onClick={() => setIsMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
+          )}
 
           <nav id="main-nav" className={`main-nav ${isMobileMenuOpen ? 'open' : ''}`} role="navigation" aria-label="Main navigation">
             <div className="mobile-nav-header">
@@ -253,6 +290,25 @@ function Layout({ children }) {
           </div>
         </div>
       </footer>
+
+      {/* Mobile App Bottom Navigation Dock */}
+      <nav className="mobile-bottom-nav" aria-label="Quick mobile navigation">
+        {bottomNavItems.map((item) => {
+          const isActive = pathname === item.to || (item.to !== '/' && pathname.startsWith(item.to));
+          return (
+            <Link
+              key={item.to}
+              href={item.to}
+              className={`mobile-bottom-item ${isActive ? 'active' : ''} ${item.highlight ? 'highlight' : ''}`}
+            >
+              <span className="mobile-bottom-icon">
+                <item.icon size={20} />
+              </span>
+              <span className="mobile-bottom-label">{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
     </div>
   )
 }
