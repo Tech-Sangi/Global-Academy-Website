@@ -10,18 +10,17 @@ const ContentPage = ({ page }) => {
           <div className="staff-grid">
             {page.blocks.map((staff, idx) => (
               <ScrollReveal key={idx} delay={(idx % 4) * 50}>
-                <article className="staff-card hover-lift">
-                  <div className="staff-avatar-placeholder">
-                    <img
-                      src={staff.image || (idx % 2 === 0
-                        ? '/assets/staff-female.png'
-                        : '/assets/staff-male.png')
-                      }
-                      alt={staff.name}
-                      loading="lazy"
-                      className="staff-img"
-                    />
-                  </div>
+                <article className="staff-card">
+                  <img
+                    src={staff.image || (idx % 2 === 0
+                      ? '/assets/staff-female.png'
+                      : '/assets/staff-male.png')
+                    }
+                    alt={`${staff.name} — ${staff.role}`}
+                    loading="lazy"
+                    className="staff-img"
+                  />
+                  <div className="staff-scrim" aria-hidden="true" />
                   <div className="staff-info">
                     <h3>{staff.name}</h3>
                     <span className="staff-role">{staff.role}</span>
