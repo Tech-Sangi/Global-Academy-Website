@@ -995,7 +995,7 @@ h6 {
 }
 
 .content-layout {
-  padding: 2.4rem 0 0;
+  padding: 3.5rem 0 5.5rem;
 }
 
 .content-layout .card-grid {
@@ -2803,10 +2803,20 @@ h6 {
 
 /* GA Page Header (Global Academy standard page headers) */
 .ga-page-header {
-  padding: 4rem 0 2.5rem;
-  /* Generous top padding so it’s not too close to the header */
-  background: linear-gradient(180deg, rgba(246, 247, 249, 1) 0%, rgba(255, 255, 255, 0) 100%);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  margin-top: -78px;
+  padding: 8.5rem 0 3.5rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(150, 17, 98, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(212, 175, 55, 0.09) 0%, transparent 42%),
+    linear-gradient(180deg, #faf5f8 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 1024px) {
+  .ga-page-header {
+    margin-top: 0;
+    padding: 4rem 0 2.5rem;
+  }
 }
 
 .ga-page-header .ga-section-subtitle {
@@ -2841,7 +2851,8 @@ h6 {
   }
 
   .ga-page-header {
-    padding: 80px 0 3rem !important;
+    margin-top: 0 !important;
+    padding: 96px 0 2.75rem !important;
     text-align: center;
   }
 

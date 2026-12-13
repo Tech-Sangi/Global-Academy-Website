@@ -38,11 +38,11 @@ function ContactPage() {
                 setTimeout(() => setStatus('idle'), 5000)
             } else {
                 console.error("Form submission failed");
-                setStatus('idle');
+                setStatus('error');
             }
         } catch (error) {
             console.error("Error submitting form", error);
-            setStatus('idle');
+            setStatus('error');
         }
     }
 
@@ -77,7 +77,7 @@ function ContactPage() {
 
                         {/* Contact Information & Map Column */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-                            <div className="glass hover-lift" style={{ padding: '2.5rem', borderRadius: 'var(--radius-lg)', background: 'white', border: '1px solid var(--line)' }}>
+                            <div className="glass hover-lift" style={{ padding: 'clamp(1.5rem, 4vw, 2.5rem)', borderRadius: 'var(--radius-lg)', background: 'white', border: '1px solid var(--line)' }}>
                                 <h3 style={{ fontSize: '1.5rem', marginBottom: '2rem', color: 'var(--text-heavy)' }}>Contact Information</h3>
 
                                 <address style={{ fontStyle: 'normal' }}>
@@ -144,9 +144,15 @@ function ContactPage() {
                         </div>
 
                         {/* Contact Form Column */}
-                        <div className="glass" style={{ padding: '3rem', borderRadius: 'var(--radius-lg)', background: 'white', border: '1px solid var(--line)', boxShadow: 'var(--shadow-lg)' }}>
+                        <div className="glass" style={{ padding: 'clamp(1.5rem, 4vw, 3rem)', borderRadius: 'var(--radius-lg)', background: 'white', border: '1px solid var(--line)', boxShadow: 'var(--shadow-lg)' }}>
                             <h3 style={{ fontSize: '1.8rem', marginBottom: '0.5rem', color: 'var(--text-heavy)' }}>Connect With Us</h3>
-                            <p style={{ color: 'var(--text-soft)', marginBottom: '2.5rem' }}>Fill out the form below and we'll get back to you shortly.</p>
+                            <p style={{ color: 'var(--text-soft)', marginBottom: '2rem' }}>Fill out the form below and we&apos;ll get back to you shortly.</p>
+
+                            {status === 'error' && (
+                                <div role="alert" style={{ backgroundColor: '#fef2f2', color: '#991b1b', padding: '1rem 1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid #fecaca', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+                                    Something went wrong while sending your message. Please try again or call us directly at 099-524838.
+                                </div>
+                            )}
 
                             {status === 'success' ? (
                                 <div style={{ backgroundColor: '#dcfce7', color: '#166534', padding: '1.5rem', borderRadius: 'var(--radius-md)', border: '1px solid #bbf7d0', textAlign: 'center' }}>
@@ -228,26 +234,15 @@ function ContactPage() {
                                     <button
                                         type="submit"
                                         disabled={status === 'submitting'}
+                                        className="cta-btn"
                                         style={{
+                                            width: '100%',
                                             padding: '1rem',
-                                            borderRadius: 'var(--radius-md)',
-                                            border: 'none',
-                                            background: 'var(--brand)',
-                                            color: 'white',
-                                            fontWeight: '600',
                                             fontSize: '1.05rem',
                                             cursor: status === 'submitting' ? 'not-allowed' : 'pointer',
-                                            display: 'flex',
-                                            justifyContent: 'center',
-                                            alignItems: 'center',
-                                            gap: '0.75rem',
-                                            transition: 'all 0.2s',
                                             opacity: status === 'submitting' ? 0.7 : 1,
-                                            marginTop: '1rem',
-                                            boxShadow: '0 4px 14px rgba(150, 17, 98, 0.3)'
+                                            marginTop: '0.5rem',
                                         }}
-                                        onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-2px)' }}
-                                        onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)' }}
                                     >
                                         {status === 'submitting' ? 'Sending...' : 'Send Message'} <Send size={20} />
                                     </button>

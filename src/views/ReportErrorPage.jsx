@@ -28,11 +28,11 @@ function ReportErrorPage() {
                 setTimeout(() => setStatus('idle'), 5000);
             } else {
                 console.error("Form submission failed");
-                setStatus('idle');
+                setStatus('error');
             }
         } catch (error) {
             console.error("Error submitting form", error);
-            setStatus('idle');
+            setStatus('error');
         }
     }
 
@@ -54,7 +54,7 @@ function ReportErrorPage() {
 
             <section className="ga-section ga-bg-light">
                 <div className="container" style={{ maxWidth: '700px' }}>
-                    <div className="glass hover-lift" style={{ borderRadius: 'var(--radius-lg)', padding: '3rem', border: '1px solid var(--line)', background: 'white' }}>
+                    <div className="glass hover-lift" style={{ borderRadius: 'var(--radius-lg)', padding: 'clamp(1.5rem, 4vw, 3rem)', border: '1px solid var(--line)', background: 'white' }}>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', color: 'var(--brand)' }}>
                             <AlertTriangle size={32} />
@@ -62,9 +62,15 @@ function ReportErrorPage() {
                         </div>
 
                         {status === 'success' && (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '1rem', backgroundColor: '#ecfdf5', border: '1px solid #10b981', color: '#065f46', borderRadius: 'var(--radius-sm)', marginBottom: '2rem' }}>
+                            <div role="status" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '1rem', backgroundColor: '#ecfdf5', border: '1px solid #10b981', color: '#065f46', borderRadius: 'var(--radius-sm)', marginBottom: '2rem' }}>
                                 <CheckCircle2 size={20} />
                                 <span style={{ fontWeight: '500' }}>Thank you! Your error report has been forwarded directly to the technical team. We will look into it.</span>
+                            </div>
+                        )}
+
+                        {status === 'error' && (
+                            <div role="alert" style={{ padding: '1rem', backgroundColor: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b', borderRadius: 'var(--radius-sm)', marginBottom: '2rem' }}>
+                                Unable to submit your report right now. Please try again or email <a href="mailto:info@globalacademy.edu.np" style={{ color: 'inherit', fontWeight: '600' }}>info@globalacademy.edu.np</a>.
                             </div>
                         )}
 
@@ -76,6 +82,7 @@ function ReportErrorPage() {
                                     id="name"
                                     name="name"
                                     placeholder="e.g. Ram Prasad"
+                                    autoComplete="name"
                                     required
                                     style={{ width: '100%', padding: '0.875rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--line)', outline: 'none', transition: 'border 0.2s', fontSize: '1rem' }}
                                 />
@@ -88,6 +95,7 @@ function ReportErrorPage() {
                                     id="email"
                                     name="email"
                                     placeholder="your.email@example.com"
+                                    autoComplete="email"
                                     required
                                     style={{ width: '100%', padding: '0.875rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--line)', outline: 'none', transition: 'border 0.2s', fontSize: '1rem' }}
                                 />

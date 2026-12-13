@@ -21,7 +21,7 @@ function TermsOfServicePage() {
 
             <section className="ga-section ga-bg-light">
                 <div className="container" style={{ maxWidth: '800px' }}>
-                    <div className="glass" style={{ padding: '3rem', borderRadius: 'var(--radius-lg)', background: 'white', border: '1px solid var(--line)' }}>
+                    <div className="glass" style={{ padding: 'clamp(1.5rem, 4vw, 3rem)', borderRadius: 'var(--radius-lg)', background: 'white', border: '1px solid var(--line)' }}>
                         <h2 style={{ fontSize: '1.8rem', color: 'var(--text-heavy)', marginBottom: '1.5rem' }}>1. Acceptance of Terms</h2>
                         <p style={{ color: 'var(--text-soft)', marginBottom: '2rem', lineHeight: '1.6' }}>
                             By accessing or using the Global Academy Secondary School website, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you must not use our website.

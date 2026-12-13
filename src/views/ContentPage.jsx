@@ -1,4 +1,5 @@
 import SEO from '../components/SEO';
+import ScrollReveal from '../components/ScrollReveal';
 
 const ContentPage = ({ page }) => {
   if (!page) return null;
@@ -8,23 +9,26 @@ const ContentPage = ({ page }) => {
         return (
           <div className="staff-grid">
             {page.blocks.map((staff, idx) => (
-              <article key={idx} className="staff-card hover-lift">
-                <div className="staff-avatar-placeholder">
-                  <img
-                    src={staff.image || (idx % 2 === 0
-                      ? '/assets/staff-female.png'
-                      : '/assets/staff-male.png')
-                    }
-                    alt={staff.name}
-                    className="staff-img"
-                  />
-                </div>
-                <div className="staff-info">
-                  <h3>{staff.name}</h3>
-                  <span className="staff-role">{staff.role}</span>
-                  {staff.bio && <p className="staff-bio">{staff.bio}</p>}
-                </div>
-              </article>
+              <ScrollReveal key={idx} delay={(idx % 4) * 50}>
+                <article className="staff-card hover-lift">
+                  <div className="staff-avatar-placeholder">
+                    <img
+                      src={staff.image || (idx % 2 === 0
+                        ? '/assets/staff-female.png'
+                        : '/assets/staff-male.png')
+                      }
+                      alt={staff.name}
+                      loading="lazy"
+                      className="staff-img"
+                    />
+                  </div>
+                  <div className="staff-info">
+                    <h3>{staff.name}</h3>
+                    <span className="staff-role">{staff.role}</span>
+                    {staff.bio && <p className="staff-bio">{staff.bio}</p>}
+                  </div>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         );
@@ -49,14 +53,16 @@ const ContentPage = ({ page }) => {
       default:
         return (
           <div className="ga-grid-3">
-            {page.blocks.map((block) => (
-              <article key={block.title} className="card hover-lift">
-                <div className="card-icon-box">
-                  {block.icon}
-                </div>
-                <h3>{block.title}</h3>
-                <p>{block.text}</p>
-              </article>
+            {page.blocks.map((block, idx) => (
+              <ScrollReveal key={block.title} delay={(idx % 3) * 70}>
+                <article className="card hover-lift" style={{ height: '100%' }}>
+                  <div className="card-icon-box">
+                    {block.icon}
+                  </div>
+                  <h3>{block.title}</h3>
+                  <p>{block.text}</p>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         );
@@ -64,7 +70,7 @@ const ContentPage = ({ page }) => {
   };
 
   return (
-    <main className="ga-content-page">
+    <div className="ga-content-page page-transition">
       <SEO
         title={page.title}
         description={page.summary}
@@ -88,7 +94,7 @@ const ContentPage = ({ page }) => {
           {renderContent()}
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 
