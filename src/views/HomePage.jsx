@@ -27,7 +27,7 @@ const whyGlobal = [
   {
     icon: Sparkles,
     title: 'Holistic Development',
-    text: 'Rich extracurricular programs including sports, culture, and arts for a balanced growth.',
+    text: 'Rich extracurricular programs including sports, culture, and arts for balanced growth.',
   },
   {
     icon: GraduationCap,
@@ -37,7 +37,7 @@ const whyGlobal = [
 ]
 
 const schoolFeatures = [
-  { icon: BookOpenText, title: 'Modern Classrooms', text: 'Smart, well-ventilated, and digitally equipped learning spaces.' },
+  { icon: BookOpenText, title: 'Modern Classrooms', text: 'Well-ventilated, bright, and digitally equipped learning spaces.' },
   { icon: Library, title: 'Knowledge Center', text: 'Extensive library with reference books and quiet study areas.' },
   { icon: MonitorSmartphone, title: 'Tech & Science Labs', text: 'Dedicated science and computer laboratories for hands-on learning.' },
   { icon: Bus, title: 'Safe Transport', text: 'Reliable school transportation services across Mahendranagar.' },
@@ -46,10 +46,10 @@ const schoolFeatures = [
 ]
 
 const campusStats = [
-  { value: '2005', label: 'Established in Mahendranagar' },
-  { value: '20+ Years', label: 'Legacy of Educational Leadership' },
-  { value: 'Montessori – 10', label: 'Complete Schooling Journey' },
-  { value: 'Dubai 2024', label: 'International Education Award' },
+  { value: '2005', label: 'Established' },
+  { value: '20+ Yrs', label: 'Leadership' },
+  { value: 'Montessori–10', label: 'All Grades' },
+  { value: 'Dubai 2024', label: 'Global Award' },
 ]
 
 const academicLevels = [
@@ -95,7 +95,7 @@ function HomePage() {
               <span className="text-gradient">Shaping Future Leaders.</span>
             </h1>
             <p>
-              Providing world-class education in Mahendranagar, Kanchanpur. We combine academic brilliance with holistic growth to prepare students for a changing world.
+              Providing quality education in Mahendranagar, Kanchanpur. We combine academic brilliance with holistic growth to prepare students for a changing world.
             </p>
             <div className="btn-group">
               <Link href="/admission" className="cta-btn">
@@ -114,7 +114,7 @@ function HomePage() {
                 width={900}
                 height={600}
                 priority
-                style={{ width: '100%', height: 'auto', display: 'block' }}
+                style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 'var(--radius-lg)' }}
               />
             </div>
           </div>
@@ -144,17 +144,17 @@ function HomePage() {
                 src="/principal-portrait.png"
                 alt="Principal Mr. Surendra Raj Ojha"
                 width={520}
-                height={620}
-                style={{ width: '100%', height: 'auto', display: 'block' }}
+                height={520}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
             </div>
             <div className="principal-badge">
-              <strong style={{ display: 'block' }}>20+ Years</strong>
-              <span style={{ fontSize: '0.875rem' }}>of Educational Leadership</span>
+              <strong>20+ Years</strong>
+              <span>of Educational Leadership</span>
             </div>
           </div>
           <div className="principal-content">
-            <Quote size={64} className="quote-icon" aria-hidden="true" />
+            <Quote size={48} className="quote-icon" aria-hidden="true" />
             <h2>Message from the <span className="text-gradient">Principal&apos;s Desk</span></h2>
             <div className="principal-text">
               <p>
@@ -163,9 +163,9 @@ function HomePage() {
               <p>
                 We believe in a partnership between the school, students, and parents to create an environment where every child can excel. Excellence at Global is not a goal—it is our way of life.
               </p>
-              <div style={{ marginTop: '2rem' }}>
-                <h4 style={{ marginBottom: '0.25rem' }}>Mr. Surendra Raj Ojha</h4>
-                <p style={{ fontSize: '0.875rem', color: 'var(--brand)', fontWeight: '600' }}>Principal, Global Academy</p>
+              <div className="principal-signature">
+                <h4>Mr. Surendra Raj Ojha</h4>
+                <p>Principal, Global Academy</p>
               </div>
             </div>
           </div>
@@ -176,17 +176,19 @@ function HomePage() {
       <section className="features-section">
         <div className="container">
           <div className="section-header">
-            <span className="ga-section-subtitle" style={{ textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--brand)', fontWeight: '700', fontSize: '0.75rem' }}>Our Distinction</span>
+            <span className="ga-section-eyebrow">Our Distinction</span>
             <h2>Why Choose Global Academy?</h2>
           </div>
           <div className="feature-grid">
             {whyGlobal.map((item, idx) => (
-              <div key={idx} className="feature-card hover-lift">
+              <div key={idx} className="feature-card">
                 <div className="feature-icon-box">
-                  <item.icon size={28} />
+                  <item.icon size={26} />
                 </div>
-                <h3>{item.title}</h3>
-                <p style={{ color: 'var(--text-soft)', marginTop: '0.75rem', lineHeight: '1.6' }}>{item.text}</p>
+                <div className="feature-card-body">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -194,14 +196,14 @@ function HomePage() {
       </section>
 
       {/* ACADEMIC PROGRAMS PREVIEW */}
-      <section className="ga-section" style={{ padding: '5.5rem 0', backgroundColor: 'var(--surface)' }}>
+      <section className="ga-home-band ga-home-band-white">
         <div className="container">
-          <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '3rem' }}>
+          <div className="ga-band-header">
             <div>
-              <span className="ga-section-subtitle" style={{ textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--brand)', fontWeight: '700', fontSize: '0.75rem' }}>Curriculum</span>
+              <span className="ga-section-eyebrow">Curriculum</span>
               <h2>Academic Programs (Montessori – Grade 10)</h2>
             </div>
-            <Link href="/academic-program" className="btn-secondary-custom" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Link href="/academic-program" className="btn-secondary-custom">
               Full Curriculum <ArrowRight size={16} />
             </Link>
           </div>
@@ -218,21 +220,21 @@ function HomePage() {
       </section>
 
       {/* FACILITIES GRID */}
-      <section className="ga-section" style={{ padding: '6rem 0' }}>
+      <section className="ga-home-band">
         <div className="container">
           <div className="section-header">
-            <span className="ga-section-subtitle" style={{ textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--brand)', fontWeight: '700', fontSize: '0.75rem' }}>School Life</span>
+            <span className="ga-section-eyebrow">School Life</span>
             <h2>Campus Facilities &amp; Support</h2>
           </div>
           <div className="ga-grid-3">
             {schoolFeatures.map((item, idx) => (
-              <div key={idx} style={{ display: 'flex', gap: '1.25rem', padding: '1.5rem', borderRadius: 'var(--radius-md)', background: 'white', border: '1px solid var(--line)' }}>
-                <div style={{ color: 'var(--brand)', marginTop: '0.25rem' }}>
+              <div key={idx} className="ga-facility-card">
+                <div className="ga-facility-icon">
                   <item.icon size={22} />
                 </div>
                 <div>
-                  <h4 style={{ marginBottom: '0.5rem' }}>{item.title}</h4>
-                  <p style={{ fontSize: '0.875rem', color: 'var(--text-soft)', lineHeight: '1.5' }}>{item.text}</p>
+                  <h4>{item.title}</h4>
+                  <p>{item.text}</p>
                 </div>
               </div>
             ))}
@@ -241,53 +243,55 @@ function HomePage() {
       </section>
 
       {/* ACHIEVEMENTS & HALL OF FAME */}
-      <section className="ga-section" style={{ padding: '6rem 0', backgroundColor: 'var(--bg-subtle)' }}>
+      <section className="ga-home-band ga-home-band-subtle">
         <div className="container">
-          <div className="section-header" style={{ textAlign: 'center', marginBottom: '4rem' }}>
-            <span className="ga-section-subtitle" style={{ textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--brand)', fontWeight: '700', fontSize: '0.75rem' }}>Hall of Fame</span>
+          <div className="section-header">
+            <span className="ga-section-eyebrow">Hall of Fame</span>
             <h2>Our Proud Achievements</h2>
-            <p style={{ color: 'var(--text-soft)', marginTop: '1rem', maxWidth: '600px', margin: '1rem auto 0' }}>Recognized globally and locally for our persistent dedication to excellence in education, infrastructure, and student development.</p>
+            <p className="ga-section-lead">
+              Recognized globally and locally for our persistent dedication to excellence in education, infrastructure, and student development.
+            </p>
           </div>
-          <div className="ga-grid-auto">
+          <div className="ga-achievements-grid">
             {/* Achievement 1 */}
-            <div className="hover-lift glass" style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid var(--line)', background: 'white' }}>
-              <div style={{ height: '220px', overflow: 'hidden', backgroundColor: 'var(--bg-subtle)', position: 'relative' }}>
+            <div className="ga-achievement-card">
+              <div className="ga-achievement-media">
                 <Image src="/assets/award-innovation.png" alt="Innovation in Education Award" fill sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: 'contain' }} />
               </div>
-              <div style={{ padding: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', color: 'var(--brand)' }}>
-                  <Award size={18} /> <span style={{ fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.05em' }}>International Award</span>
+              <div className="ga-achievement-body">
+                <div className="ga-achievement-tag">
+                  <Award size={16} /> <span>International Award</span>
                 </div>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Innovation in Education</h3>
-                <p style={{ color: 'var(--text-soft)', fontSize: '0.875rem', lineHeight: '1.5' }}>Global Academy Sec. School was honored with the &quot;Innovation in Education Award&quot; at the Exito International Awards Dubai 2024.</p>
+                <h3>Innovation in Education</h3>
+                <p>Global Academy Sec. School was honored with the &quot;Innovation in Education Award&quot; at the Exito International Awards Dubai 2024.</p>
               </div>
             </div>
 
             {/* Achievement 2 */}
-            <div className="hover-lift glass" style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid var(--line)', background: 'white' }}>
-              <div style={{ height: '220px', overflow: 'hidden', backgroundColor: 'var(--bg-subtle)', position: 'relative' }}>
+            <div className="ga-achievement-card">
+              <div className="ga-achievement-media">
                 <Image src="/assets/award-see-yogesh.jpg" alt="SEE Topper Yogesh Bokati" fill sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: 'cover', objectPosition: 'top' }} />
               </div>
-              <div style={{ padding: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', color: 'var(--brand)' }}>
-                  <Trophy size={18} /> <span style={{ fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Academic Excellence</span>
+              <div className="ga-achievement-body">
+                <div className="ga-achievement-tag">
+                  <Trophy size={16} /> <span>Academic Excellence</span>
                 </div>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Sudurpaschim SEE Topper</h3>
-                <p style={{ color: 'var(--text-soft)', fontSize: '0.875rem', lineHeight: '1.5' }}>Proud of our student, Yogesh Bokati, for securing the top position in the Sudurpaschim Province SEE Examinations.</p>
+                <h3>Sudurpaschim SEE Topper</h3>
+                <p>Proud of our student, Yogesh Bokati, for securing the top position in the Sudurpaschim Province SEE Examinations.</p>
               </div>
             </div>
 
             {/* Achievement 3 */}
-            <div className="hover-lift glass" style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid var(--line)', background: 'white' }}>
-              <div style={{ height: '220px', overflow: 'hidden', backgroundColor: 'var(--bg-subtle)', position: 'relative' }}>
+            <div className="ga-achievement-card">
+              <div className="ga-achievement-media">
                 <Image src="/assets/award-principal.png" alt="Most Innovative Principal of the Year" fill sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: 'contain' }} />
               </div>
-              <div style={{ padding: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', color: 'var(--brand)' }}>
-                  <Sparkles size={18} /> <span style={{ fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Leadership</span>
+              <div className="ga-achievement-body">
+                <div className="ga-achievement-tag">
+                  <Sparkles size={16} /> <span>Leadership</span>
                 </div>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Innovative Principal Award</h3>
-                <p style={{ color: 'var(--text-soft)', fontSize: '0.875rem', lineHeight: '1.5' }}>Our Founder Principal, Mr. Surendra Raj Ojha, was awarded &quot;Most Innovative Principal of the Year&quot; in Dubai 2024.</p>
+                <h3>Innovative Principal Award</h3>
+                <p>Our Founder Principal, Mr. Surendra Raj Ojha, was awarded &quot;Most Innovative Principal of the Year&quot; in Dubai 2024.</p>
               </div>
             </div>
           </div>
@@ -295,14 +299,14 @@ function HomePage() {
       </section>
 
       {/* REAL CAMPUS & LEGACY SHOWCASE */}
-      <section className="ga-section" style={{ padding: '5.5rem 0 6rem' }}>
+      <section className="ga-home-band ga-home-band-white">
         <div className="container">
-          <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '3rem' }}>
+          <div className="ga-band-header">
             <div>
-              <span className="ga-section-subtitle" style={{ textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--brand)', fontWeight: '700', fontSize: '0.75rem' }}>Our Campus &amp; Legacy</span>
+              <span className="ga-section-eyebrow">Our Campus &amp; Legacy</span>
               <h2>Life at Global Academy</h2>
             </div>
-            <Link href="/gallery" className="btn-secondary-custom" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Link href="/gallery" className="btn-secondary-custom">
               View Photo Gallery <ArrowRight size={16} />
             </Link>
           </div>
@@ -351,17 +355,17 @@ function HomePage() {
       </section>
 
       {/* FINAL CTA */}
-      <section style={{ padding: '6rem 0', background: 'var(--brand-dark)', color: 'white' }}>
-        <div className="container" style={{ textAlign: 'center', maxWidth: '800px' }}>
-          <h2 style={{ color: 'white', fontSize: '3rem', marginBottom: '1.5rem' }}>Start Your Journey Today</h2>
-          <p style={{ fontSize: '1.25rem', opacity: 0.85, marginBottom: '3rem' }}>
+      <section className="ga-final-cta">
+        <div className="container ga-final-cta-inner">
+          <h2>Start Your Journey Today</h2>
+          <p>
             Admissions are now open for the upcoming academic session. Join the Global family and give your future the best start.
           </p>
-          <div className="btn-group" style={{ justifyContent: 'center' }}>
-            <Link href="/admission" className="cta-btn" style={{ background: 'white', color: 'var(--brand-dark)' }}>
+          <div className="btn-group ga-final-cta-actions">
+            <Link href="/admission" className="cta-btn ga-cta-white">
               Explore Admissions
             </Link>
-            <Link href="/contact-us" className="btn-outline" style={{ border: '1px solid rgba(255,255,255,0.35)', color: 'white', textDecoration: 'none', padding: '0.75rem 1.5rem', borderRadius: 'var(--radius-md)', fontWeight: '600' }}>
+            <Link href="/contact-us" className="ga-cta-outline-white">
               Contact Us
             </Link>
           </div>

@@ -86,12 +86,14 @@ h6 {
 }
 
 .hover-lift {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
-.hover-lift:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
+@media (hover: hover) {
+  .hover-lift:hover {
+    border-color: rgba(150, 17, 98, 0.28);
+    box-shadow: var(--shadow-lg);
+  }
 }
 
 .text-gradient {
@@ -1085,14 +1087,44 @@ h6 {
 
 .principal-badge {
   position: absolute;
-  top: 20px;
-  right: -30px;
+  bottom: 1.25rem;
+  left: 1.25rem;
   background: var(--brand);
   color: white;
-  padding: 1rem 2rem;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-md);
-  transform: rotate(3deg);
+  padding: 0.9rem 1.35rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.principal-badge strong {
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.principal-badge span {
+  font-size: 0.8rem;
+  opacity: 0.92;
+}
+
+.principal-signature {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.principal-signature h4 {
+  margin: 0 0 0.2rem;
+  font-size: 1.1rem;
+}
+
+.principal-signature p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--brand);
+  font-weight: 600;
 }
 
 .principal-content .quote-icon {
@@ -1141,16 +1173,29 @@ h6 {
 
 .feature-card {
   background: white;
-  padding: 2.5rem;
+  padding: 2rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
-  transition: all 0.3s ease;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
-.feature-card:hover {
-  border-color: var(--brand-light);
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
+@media (hover: hover) {
+  .feature-card:hover {
+    border-color: rgba(150, 17, 98, 0.35);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.feature-card-body h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.6rem;
+}
+
+.feature-card-body p {
+  color: var(--text-soft);
+  margin: 0;
+  line-height: 1.6;
+  font-size: 0.95rem;
 }
 
 .feature-icon-box {
@@ -2821,13 +2866,13 @@ h6 {
     height: 36px !important;
   }
 
-  .branding-text h1 {
+  .branding-title {
     font-size: 1.05rem !important;
   }
 
-  .brand-tagline {
-    font-size: 0.55rem !important;
-    letter-spacing: 0.02em;
+  .brand-subtitle {
+    font-size: 0.58rem !important;
+    letter-spacing: 0.1em !important;
   }
 
   /* Improve hamburger menu sizing */
@@ -2925,13 +2970,44 @@ h6 {
   }
 
   .btn-group .cta-btn,
-  .btn-group .btn-outline {
+  .btn-group .btn-secondary-custom,
+  .btn-group .btn-outline,
+  .btn-group .ga-cta-outline-white {
     width: 100% !important;
     display: flex !important;
     justify-content: center !important;
-    padding: 1rem !important;
+    padding: 0.95rem 1.25rem !important;
     font-size: 1rem !important;
     border-radius: 12px !important;
+  }
+
+  .feature-card {
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .feature-icon-box {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .principal-visual {
+    max-width: 380px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .principal-content {
+    text-align: center;
+  }
+
+  .principal-content .quote-icon {
+    margin: 0 auto 1rem;
   }
 
   /* Vertical space for Principal message on mobile */
@@ -2956,12 +3032,12 @@ h6 {
     gap: 0.3rem !important;
   }
 
-  .branding-text h1 {
-    font-size: 0.9rem !important;
+  .branding-title {
+    font-size: 0.94rem !important;
   }
 
-  .brand-tagline {
-    font-size: 0.48rem !important;
+  .brand-subtitle {
+    font-size: 0.5rem !important;
   }
 
   .header-logo-img {
@@ -3244,19 +3320,232 @@ h6 {
 }
 
 @media (max-width: 640px) {
-  .ga-stats-grid,
-  .ga-programs-grid {
+  .ga-stats-strip {
+    padding: 1.25rem 0;
+  }
+  .ga-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .ga-programs-grid,
+  .ga-achievements-grid {
     grid-template-columns: 1fr;
   }
   .ga-stat-item {
     border-right: none;
-    border-bottom: 1px solid var(--line);
-    padding: 1rem 0;
-  }
-  .ga-stat-item:last-child {
-    border-bottom: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 0.5rem;
+    background: #fafafa;
   }
   .ga-campus-img-wrap {
-    height: 240px;
+    height: 220px;
+  }
+  .ga-home-band {
+    padding: 3.5rem 0;
+  }
+  .ga-band-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ga-final-cta {
+    padding: 4rem 0;
+  }
+}
+
+/* Redesigned Homepage Sections */
+.ga-home-band {
+  padding: 5.5rem 0;
+}
+
+.ga-home-band-white {
+  background: #ffffff;
+}
+
+.ga-home-band-subtle {
+  background: var(--surface-2);
+}
+
+.ga-section-eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.ga-section-lead {
+  color: var(--text-soft);
+  margin: 0.85rem auto 0;
+  max-width: 620px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.ga-band-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+}
+
+.ga-band-header h2 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  margin: 0;
+}
+
+.ga-facility-card {
+  display: flex;
+  gap: 1.15rem;
+  padding: 1.4rem;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ga-facility-card:hover {
+  border-color: rgba(150, 17, 98, 0.3);
+  box-shadow: var(--shadow-sm);
+}
+
+.ga-facility-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: #fdf2f8;
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ga-facility-card h4 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.ga-facility-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.ga-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.ga-achievement-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.ga-achievement-card:hover {
+  border-color: rgba(150, 17, 98, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+
+.ga-achievement-media {
+  position: relative;
+  height: 220px;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.ga-achievement-body {
+  padding: 1.5rem;
+}
+
+.ga-achievement-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+  color: var(--brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ga-achievement-body h3 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+.ga-achievement-body p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.ga-final-cta {
+  padding: 5.5rem 0;
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+  color: #ffffff;
+}
+
+.ga-final-cta-inner {
+  text-align: center;
+  max-width: 760px;
+}
+
+.ga-final-cta-inner h2 {
+  color: #ffffff;
+  font-size: clamp(1.85rem, 4vw, 2.85rem);
+  margin-bottom: 1rem;
+}
+
+.ga-final-cta-inner p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  opacity: 0.9;
+  margin-bottom: 2.25rem;
+  line-height: 1.6;
+}
+
+.ga-final-cta-actions {
+  justify-content: center;
+}
+
+.ga-cta-white {
+  background: #ffffff !important;
+  color: var(--brand-dark) !important;
+}
+
+.ga-cta-outline-white {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ga-cta-outline-white:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .ga-achievements-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
