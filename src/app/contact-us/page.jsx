@@ -20,7 +20,7 @@ export const metadata = {
     url: `${BASE_URL}/contact-us`,
     title: "Contact Global Academy Secondary School | Mahendranagar",
     description: "Reach out to Global Academy. Phone: 099-524838. Email: info@globalacademy.edu.np. We are located in Bhimdatta, Mahendranagar, Kanchanpur.",
-    images: [{ url: `${BASE_URL}/assets/logo.png`, width: 800, height: 600, alt: "Contact Global Academy" }],
+    images: [{ url: `${BASE_URL}/contact-us/opengraph-image`, width: 1200, height: 630, alt: "Contact Global Academy" }],
     locale: "en_NP",
     siteName: "Global Academy Secondary School",
   },
@@ -28,10 +28,27 @@ export const metadata = {
     card: "summary_large_image",
     title: "Contact Global Academy Secondary School",
     description: "Phone: 099-524838. Email: info@globalacademy.edu.np. Located in Bhimdatta, Mahendranagar.",
-    images: [`${BASE_URL}/assets/logo.png`],
+    images: [`${BASE_URL}/contact-us/opengraph-image`],
   },
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL },
+    { "@type": "ListItem", "position": 2, "name": "Contact Us", "item": `${BASE_URL}/contact-us` },
+  ],
+};
+
 export default function Page() {
-  return <ContactPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <ContactPage />
+    </>
+  );
 }

@@ -4,17 +4,29 @@ Allow: /
 # Disallow internal/utility pages that have no search value
 Disallow: /report-error
 
-# Specific rules for AI Crawlers
+# Search Engines & AI Crawlers (SEO + GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: CCBot
+User-agent: PerplexityBot
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 User-agent: anthropic-ai
@@ -26,6 +38,7 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-# Host & Sitemap
+# Sitemap & AI Summary
 Sitemap: https://globalacademy.edu.np/sitemap.xml
+# LLMs summary: https://globalacademy.edu.np/llms.txt
 Host: globalacademy.edu.np

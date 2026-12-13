@@ -1,6 +1,6 @@
 /**
  * SchemaOrg — Server Component
- * Injects JSON-LD structured data for Google rich results.
+ * Injects JSON-LD structured data for Google rich results and AI/GEO entity understanding.
  * Rendered once in the root layout, present on every page.
  */
 
@@ -11,7 +11,7 @@ const organizationSchema = {
   "@type": ["EducationalOrganization", "School", "LocalBusiness"],
   "@id": `${BASE_URL}/#organization`,
   "name": "Global Academy Secondary School",
-  "alternateName": ["Global Academy Mahendranagar", "Global Academy"],
+  "alternateName": ["Global Academy Mahendranagar", "Global Academy", "Global Academy Sec. School"],
   "url": BASE_URL,
   "logo": {
     "@type": "ImageObject",
@@ -22,15 +22,42 @@ const organizationSchema = {
     "height": 512,
     "caption": "Global Academy Secondary School Logo",
   },
-  "image": {
-    "@type": "ImageObject",
-    "url": `${BASE_URL}/assets/logo.png`,
-    "width": 512,
-    "height": 512,
-  },
+  "image": [
+    {
+      "@type": "ImageObject",
+      "url": `${BASE_URL}/opengraph-image`,
+      "width": 1200,
+      "height": 630,
+      "caption": "Global Academy Secondary School — Mahendranagar, Kanchanpur",
+    },
+    {
+      "@type": "ImageObject",
+      "url": `${BASE_URL}/assets/hero-school-actual.jpg`,
+      "caption": "Global Academy Secondary School Campus in Mahendranagar",
+    },
+  ],
   "description": "Global Academy Secondary School is a leading co-educational English medium school in Mahendranagar, Kanchanpur, Nepal. Established in 2005, offering Pre-Primary (Montessori) to Grade 10 (SEE) with award-winning faculty and holistic student development.",
   "foundingDate": "2005",
+  "founder": {
+    "@type": "Person",
+    "name": "Mr. Surendra Raj Ojha",
+    "jobTitle": "Founder Principal",
+  },
   "slogan": "Empowering Minds, Shaping Future Leaders",
+  "knowsAbout": [
+    "English Medium Secondary Education",
+    "Montessori Early Childhood Education",
+    "SEE Board Examination Preparation",
+    "STEM and Computer Education",
+    "Holistic Student Development",
+  ],
+  "areaServed": [
+    { "@type": "City", "name": "Mahendranagar" },
+    { "@type": "AdministrativeArea", "name": "Bhimdatta Municipality" },
+    { "@type": "AdministrativeArea", "name": "Kanchanpur District" },
+    { "@type": "AdministrativeArea", "name": "Sudurpashchim Province" },
+    { "@type": "Country", "name": "Nepal" },
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Bhimdatta Municipality",
@@ -97,6 +124,16 @@ const organizationSchema = {
     },
     {
       "@type": "Person",
+      "name": "Yogana Bokati",
+      "description": "MBBS Scholar",
+    },
+    {
+      "@type": "Person",
+      "name": "Kabita Ojha",
+      "description": "Medical Professional",
+    },
+    {
+      "@type": "Person",
       "name": "Priya Ojha",
       "description": "Nursing Supervisor in the United States",
     },
@@ -116,19 +153,6 @@ const websiteSchema = {
   "inLanguage": "en-NP",
 };
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": BASE_URL,
-    },
-  ],
-};
-
 export default function SchemaOrg() {
   return (
     <>
@@ -139,10 +163,6 @@ export default function SchemaOrg() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
     </>
   );

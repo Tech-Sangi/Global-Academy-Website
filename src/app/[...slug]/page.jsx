@@ -45,9 +45,9 @@ export async function generateMetadata({ params }) {
       description: page.summary || `${page.title} — Global Academy Secondary School, Mahendranagar.`,
       images: [
         {
-          url: `${BASE_URL}/assets/logo.png`,
-          width: 800,
-          height: 600,
+          url: `${BASE_URL}/opengraph-image`,
+          width: 1200,
+          height: 630,
           alt: `${page.title} — Global Academy`,
         },
       ],
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `${page.title} | Global Academy Secondary School`,
       description: page.summary || `${page.title} — Global Academy Secondary School, Mahendranagar.`,
-      images: [`${BASE_URL}/assets/logo.png`],
+      images: [`${BASE_URL}/twitter-image`],
     },
   };
 }
@@ -70,5 +70,23 @@ export default async function DynamicPage({ params }) {
   if (!page) {
     notFound();
   }
-  return <ContentPage page={page} />;
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL },
+      { "@type": "ListItem", "position": 2, "name": page.title, "item": `${BASE_URL}${page.path}` },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <ContentPage page={page} />
+    </>
+  );
 }

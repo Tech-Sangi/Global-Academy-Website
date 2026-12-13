@@ -21,7 +21,7 @@ export const metadata = {
     url: `${BASE_URL}/hall-of-fame`,
     title: "Hall of Fame — Distinguished Alumni | Global Academy",
     description: "Our alumni are doctors, nurses, and professionals making Nepal proud. Celebrating outstanding achievements of Global Academy graduates.",
-    images: [{ url: `${BASE_URL}/assets/logo.png`, width: 800, height: 600, alt: "Global Academy Hall of Fame" }],
+    images: [{ url: `${BASE_URL}/hall-of-fame/opengraph-image`, width: 1200, height: 630, alt: "Global Academy Hall of Fame" }],
     locale: "en_NP",
     siteName: "Global Academy Secondary School",
   },
@@ -29,10 +29,27 @@ export const metadata = {
     card: "summary_large_image",
     title: "Hall of Fame | Global Academy Secondary School",
     description: "Our alumni are doctors, nurses, and professionals making Nepal proud.",
-    images: [`${BASE_URL}/assets/logo.png`],
+    images: [`${BASE_URL}/hall-of-fame/opengraph-image`],
   },
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL },
+    { "@type": "ListItem", "position": 2, "name": "Hall of Fame", "item": `${BASE_URL}/hall-of-fame` },
+  ],
+};
+
 export default function Page() {
-  return <HallOfFamePage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <HallOfFamePage />
+    </>
+  );
 }

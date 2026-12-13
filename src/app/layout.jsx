@@ -45,10 +45,10 @@ export const metadata = {
     description: "Excellence in Education. Holistic development and nurturing environment for students from Pre-Primary to Grade 10 in Mahendranagar, Nepal.",
     images: [
       {
-        url: `${BASE_URL}/assets/logo.png`,
-        width: 800,
-        height: 600,
-        alt: "Global Academy Secondary School Logo",
+        url: `${BASE_URL}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "Global Academy Secondary School — Mahendranagar, Kanchanpur",
       },
     ],
     locale: "en_NP",
@@ -57,7 +57,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Global Academy Secondary School | Mahendranagar",
     description: "Excellence in Education. Holistic development and nurturing environment for students.",
-    images: [`${BASE_URL}/assets/logo.png`],
+    images: [`${BASE_URL}/twitter-image`],
   },
   robots: {
     index: true,

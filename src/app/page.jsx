@@ -23,10 +23,10 @@ export const metadata = {
     description: "Award-winning English-medium secondary school in Mahendranagar, Kanchanpur. Excellence in academics, co-curricular activities, and student development since 2005.",
     images: [
       {
-        url: `${BASE_URL}/assets/logo.png`,
-        width: 800,
-        height: 600,
-        alt: "Global Academy Secondary School",
+        url: `${BASE_URL}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "Global Academy Secondary School — Mahendranagar, Kanchanpur",
       },
     ],
     locale: "en_NP",
@@ -36,7 +36,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Global Academy Secondary School | Mahendranagar",
     description: "Award-winning English-medium secondary school in Mahendranagar, Kanchanpur since 2005.",
-    images: [`${BASE_URL}/assets/logo.png`],
+    images: [`${BASE_URL}/twitter-image`],
   },
 };
 

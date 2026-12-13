@@ -20,7 +20,7 @@ export const metadata = {
     url: `${BASE_URL}/news-and-updates`,
     title: "News & Events | Global Academy Secondary School",
     description: "Latest news, announcements, and events from Global Academy Secondary School. Stay connected with our school community.",
-    images: [{ url: `${BASE_URL}/assets/logo.png`, width: 800, height: 600, alt: "Global Academy News and Events" }],
+    images: [{ url: `${BASE_URL}/news-and-updates/opengraph-image`, width: 1200, height: 630, alt: "Global Academy News and Events" }],
     locale: "en_NP",
     siteName: "Global Academy Secondary School",
   },
@@ -28,10 +28,27 @@ export const metadata = {
     card: "summary_large_image",
     title: "News & Events | Global Academy Secondary School",
     description: "Latest news, announcements, and events from Global Academy Secondary School, Mahendranagar.",
-    images: [`${BASE_URL}/assets/logo.png`],
+    images: [`${BASE_URL}/news-and-updates/opengraph-image`],
   },
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL },
+    { "@type": "ListItem", "position": 2, "name": "News & Events", "item": `${BASE_URL}/news-and-updates` },
+  ],
+};
+
 export default function Page() {
-  return <NewsEventsPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <NewsEventsPage />
+    </>
+  );
 }
