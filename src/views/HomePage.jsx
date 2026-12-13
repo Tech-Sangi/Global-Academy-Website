@@ -99,7 +99,6 @@ function HomePage() {
         <div className="container hero-grid">
           <div className="hero-content">
             <div className="hero-tag" aria-label="Leading Nepal's Education Since 2005 in Mahendranagar">
-              <span className="hero-tag-dot" aria-hidden="true" />
               <span className="hero-tag-year">Est. 2005</span>
               <span className="hero-tag-text">Leading Nepal&apos;s Education</span>
               <span className="hero-tag-loc">
